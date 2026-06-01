@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const studentlist = [
+            {
+                id:222,
+                name:"Nguyễn văn A",
+                age:21,
+            },
+            {
+                id:333,
+                name:"Nguyễn văn B",
+                age:19,
+            }
+        ]
+        let menu;
+        do {
+            console.log("1/ Thêm sinh viên")
+            console.log("2/ Hiển thị danh sách sinh viên")
+            console.log("3/ Xóa sinh viên (theo ID)")
+            console.log("4/ Thoát khỏi ứng dụng")
+            menu =+prompt("mời nhập lựa chọn của bạn")
+
+            switch (menu) {
+                case 1:
+                    let newstudent = {
+                            id: +prompt("mời bạn nhập ID sinh viên cần thêm vào"),
+                            name: prompt("mời bạn nhập tên sinh viên cần thêm vào"),
+                            age:+prompt("mời bạn nhập tuổi sinh viên cần thêm vào")
+                        }
+                    while (isNaN(newstudent.id) || isNaN(newstudent.age) || newstudent.age <0 || newstudent.id<0){
+                        newstudent.id = +prompt("nhập lại ID sinh viên cần thêm vào")
+                        newstudent.age = +prompt("nhập lại tuổi sinh viên cần thêm vào")
+                    }
+
+                    studentlist.push(newstudent);
+                    alert("sinh viên được thêm vào thành công")
+                    
+                    
+                    break;
+                case 2:
+                    if (studentlist.length == 0){
+                        console.log("không có sinh viên nào trong file")
+                        break;
+                    }
+                    console.log("danh sách sinh viên: ")
+                    console.log(studentlist)
+                    break;
+                case 3:
+                    let check = +prompt("mời nhập ID sinh viên cần xóa")
+                    while (isNaN(check) || check < 0) {
+                        check = +prompt("mời nhập lại ID sinh viên cần xóa")
+                    }
+                    for (let i=0;i<studentlist.length;i++) {
+                        if (studentlist[i].id === check){
+                            studentlist.splice(i,1)
+                            alert("đã xóa sinh viên thành công")
+                            break;
+
+                        } else {
+                            alert("ID không có trong thư viện")
+                            break;
+                        }
+                    }
+                    
+                    break;
+                case 4:
+                    alert("cảm ơn bạn đã sử dụng chương trình")
+                    break;
+                
+            
+                default:
+                    alert("lựa chọn không hợp lệ")
+                    break;
+            }
+        } while (menu!=4);
+    </script>
+</body>
+</html>
